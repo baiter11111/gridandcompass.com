@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due Terms of Use · Grid and Compass</title>
+<meta name="description" content="The terms that apply when you use Due, the app from Grid and Compass Ltd that reminds you before money leaves your account.">
+<meta name="theme-color" content="#F6F2E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D3A'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F6F2E9' stroke-width='4'/%3E%3Cpath d='M32 19v26M19 32h26' stroke='%23F6F2E9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("../../fonts/SourceSerif4_400Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../../fonts/SourceSerif4_600SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../../fonts/Manrope_400Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../../fonts/Manrope_600SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Due's own design values (src/theme in the app). */
+:root {
+  --ink: #1F2A24;
+  --ink-muted: #4B5952;
+  --ink-faint: #646F69;
+  --forest: #1E4D3A;
+  --forest-pressed: #163A2B;
+  --forest-tint: rgba(30, 77, 58, 0.08);
+  --cream: #F6F2E9;
+  --oat: #ECE6D9;
+  --line: #D6CDBA;
+  --amber: #E3A23F;
+  --frosted: rgba(255, 255, 255, 0.6);
+  --frosted-line: rgba(255, 255, 255, 0.5);
+  --frosted-top: rgba(255, 255, 255, 0.95);
+  --shadow-frosted: 0 12px 32px rgba(31, 42, 36, 0.07);
+  --shadow-raised: 0 8px 24px rgba(31, 42, 36, 0.12);
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  font-feature-settings: "tnum" 0;
+}
+a { color: var(--forest); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--forest-pressed); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 6px; }
+
+.page { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+/* Wordmark */
+.mark { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--ink); width: fit-content; }
+.mark svg { width: 1.75rem; height: 1.75rem; flex: none; }
+.mark span { font: 600 1.125rem/1 var(--serif); letter-spacing: 0.005em; }
+
+/* Opening */
+.intro { padding: 4.5rem 0 3rem; }
+.intro h1 {
+  font: 600 clamp(2.125rem, 6vw, 3rem)/1.12 var(--serif);
+  letter-spacing: -0.012em;
+  margin: 0 0 1.25rem;
+  max-width: 18ch;
+}
+.intro p { margin: 0; color: var(--ink-muted); max-width: 34rem; font-size: 1.125rem; }
+
+/* Sections */
+section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+h2 { font: 600 1.75rem/1.2 var(--serif); margin: 0; letter-spacing: -0.006em; }
+section p { margin: 0 0 1rem; max-width: 36rem; }
+.muted { color: var(--ink-muted); }
+
+.chip {
+  display: inline-flex; align-items: center;
+  font: 600 0.8125rem/1 var(--sans);
+  padding: 0.4375rem 0.75rem;
+  border-radius: 999px;
+  background: var(--oat);
+  color: var(--ink);
+}
+.chip.soon { background: var(--amber); }
+
+/* The one bold thing: Due's reminders, as the app draws them */
+.stack { position: relative; margin: 2rem 0 1.75rem; display: grid; gap: 0.75rem; }
+.reminder {
+  display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  background: var(--frosted);
+  border: 1px solid var(--frosted-line);
+  border-top-color: var(--frosted-top);
+  border-radius: 16px;
+  box-shadow: var(--shadow-frosted);
+}
+.reminder:first-child { box-shadow: var(--shadow-raised); background: rgba(255, 255, 255, 0.82); }
+.badge {
+  width: 2.5rem; height: 2.5rem; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--forest-tint); color: var(--forest);
+}
+.badge svg { width: 1.25rem; height: 1.25rem; }
+.reminder .title { font: 600 1rem/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.reminder .text { font: 400 0.9375rem/1.4 var(--sans); color: var(--ink-muted); }
+.reminder .chip { justify-self: end; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reminder { animation: arrive 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .reminder:nth-child(2) { animation-delay: 110ms; }
+  .reminder:nth-child(3) { animation-delay: 220ms; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+
+.facts { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.5rem; max-width: 36rem; }
+.facts li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.625rem; align-items: start; }
+.facts svg { width: 1.125rem; height: 1.125rem; margin-top: 0.28rem; color: var(--forest); }
+
+/* Buttons, Due's sizes */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0 1.375rem;
+  border-radius: 14px;
+  background: var(--forest); color: var(--cream);
+  font: 600 1rem/1 var(--sans); text-decoration: none;
+  box-shadow: 0 4px 16px rgba(31, 42, 36, 0.08);
+}
+.button:hover { background: var(--forest-pressed); color: var(--cream); }
+
+.contact { display: grid; gap: 0.25rem; }
+.contact a { font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 0.75rem; color: var(--ink-faint); font-size: 0.875rem; line-height: 1.6; }
+footer p { margin: 0 0 0.75rem; max-width: 38rem; }
+
+@media (max-width: 30rem) {
+  .page { padding: 1.5rem 1.125rem 2.5rem; }
+  .intro { padding: 3rem 0 2.25rem; }
+  .reminder { grid-template-columns: 2.25rem 1fr; padding: 0.875rem 1rem; }
+  .badge { width: 2.25rem; height: 2.25rem; }
+  .reminder .chip { grid-column: 2; justify-self: start; margin-top: -0.25rem; }
+}
+
+.doc { padding: 3rem 0 1rem; }
+.doc h1 { font: 600 clamp(2rem, 5vw, 2.5rem)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+.doc .updated { color: var(--ink-muted); margin: 0 0 2.25rem; }
+.prose h2 { font: 600 1.375rem/1.25 var(--serif); margin: 2.5rem 0 0.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.prose h3 { font: 600 1.0625rem/1.35 var(--sans); margin: 1.75rem 0 0.5rem; }
+.prose p, .prose ul { max-width: 38rem; margin: 0 0 1rem; }
+.prose ul { padding-left: 1.25rem; }
+.prose li { margin: 0 0 0.5rem; }
+.prose strong { font-weight: 600; }
+.back { display: inline-block; margin-top: 2.5rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="mark" href="/" aria-label="Grid and Compass, home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1E4D3A"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#F6F2E9" stroke-width="1.8"/><path d="M14 8.5v11M8.5 14h11" stroke="#F6F2E9" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Grid and Compass</span>
+  </a>
+  <main class="doc">
+    <h1>Due Terms of Use</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+    <div class="prose">
+<p>These terms apply when you use Due, the app that reminds you before money leaves your account. Please read them with our privacy policy at <a href="https://gridandcompass.com/due/privacy/">https://gridandcompass.com/due/privacy/</a>. By using Due you agree to these terms. If you don't agree, please don't use Due.</p>
+<h2>The short version</h2>
+<ul>
+<li>Due is free. There is no account and no sign-up.</li>
+<li>Due reminds you. It doesn't make, stop or cancel any payment, and it can't see your bank or your accounts.</li>
+<li>Reminders depend on your phone. Due does all it can to deliver them and tells you when it can't confirm one, but it can't promise every reminder will arrive.</li>
+<li>Dates, amounts and cancellation steps are a guide. Always check important details with the company you pay.</li>
+<li>Due is not financial advice.</li>
+<li>Due is for adults aged 18 and over in the UK.</li>
+</ul>
+<h2>1. Who we are</h2>
+<p>Due is provided by Grid and Compass Ltd ("we", "us"), a company registered in England and Wales with company number 17376527. Our registered office is Suite Ra01, 195-197 Wood Street, London, E17 3NU, United Kingdom.</p>
+<p>You can contact us at <a href="mailto:support@gridandcompass.com">support@gridandcompass.com</a>. For anything about your personal information, use <a href="mailto:privacy@gridandcompass.com">privacy@gridandcompass.com</a>.</p>
+<h2>2. Who can use Due</h2>
+<p>Due is for adults aged 18 and over, for personal use. It is designed for the UK: amounts are in pounds, and dates such as bank holidays follow England and Wales.</p>
+<h2>3. What Due does</h2>
+<p>Due keeps track of the payment plans, subscriptions, free trials and bills you add to it, and reminds you before each payment is due. It can show you when to cancel, take you to a company's own website or app, and show what leaves before your payday.</p>
+<p>Due does not:</p>
+<ul>
+<li>make, stop, cancel or change any payment, subscription or agreement. Only you, or the company you pay, can do that;</li>
+<li>connect to your bank, card or any of your accounts, or see what is in them;</li>
+<li>act for you with any company.</li>
+</ul>
+<p>Your agreements with the companies you pay, such as a subscription service or a pay-later provider, are between you and them. Their terms apply, not ours.</p>
+<h2>4. Reminders are a help, not a guarantee</h2>
+<p>Due's reminders are set with your phone's own alarm and notification system. We test them carefully, but whether a reminder arrives on time also depends on things we don't control, such as:</p>
+<ul>
+<li>whether notifications, and alarms and reminders, are allowed for Due;</li>
+<li>your phone's battery and background settings, which on some phones can hold or stop apps;</li>
+<li>whether your phone is switched on, has its correct date and time, and has Due installed;</li>
+<li>updates to Android or to your phone's software.</li>
+</ul>
+<p>If Due can tell that a reminder may not have reached you, it says so and shows it to you late. Due's Reminder health screen shows whether your phone is set up to let reminders through.</p>
+<p>For payments that matter to you, please don't rely on Due alone. Keep an eye on your own statements and any messages from the companies you pay.</p>
+<h2>5. Dates, amounts and cancellation details</h2>
+<ul>
+<li><strong>What you enter.</strong> Due works from the details you give it. Please check they're right.</li>
+<li><strong>Payment plans.</strong> When you pick a pay-later provider, Due works out the dates and amounts from that provider's usual pattern. Your own agreement may differ, so check it against what the provider tells you.</li>
+<li><strong>Cancellation details.</strong> For some services, Due shows a link, the steps to cancel, a notice period and a cancel-by date. We take these from the companies' own public pages and check them, but companies change their terms and their websites. A cancel-by date is our best guide, worked out with a day to spare where we can. It is not a promise from the company.</li>
+<li><strong>Warnings</strong> about minimum terms or exit charges are reminders to check. Due doesn't work out what you would owe.</li>
+</ul>
+<p>If something in Due looks wrong, please tell us at <a href="mailto:support@gridandcompass.com">support@gridandcompass.com</a>.</p>
+<h2>6. Not financial advice</h2>
+<p>Due gives you information about payments you have told it about. It doesn't recommend whether to keep, cancel, pay early or take out any product, and nothing in Due is financial advice. If you need advice about money or debt, free and impartial help is available from MoneyHelper (<a href="https://www.moneyhelper.org.uk">https://www.moneyhelper.org.uk</a>).</p>
+<h2>7. Other companies and their websites</h2>
+<p>We are not connected to, endorsed by or paid by the companies whose services you can track in Due, such as Netflix, Spotify, Klarna or Clearpay. Their names are used only so you can recognise them, and belong to them.</p>
+<p>When Due opens another company's website or app, it opens in your own browser or in Google Play. That company's own terms and privacy policy apply there, and we aren't responsible for its content.</p>
+<h2>8. Your information and your backups</h2>
+<p>What you add to Due is kept on your phone. Our privacy policy explains this in full.</p>
+<p>Because we hold no copy, we can't restore your information if your phone is lost, reset or replaced, or if you delete Due. To keep a copy, use Android's backup or Due's own Export. Deleting all data in Due, or uninstalling it, removes your information and the reminders Due has set.</p>
+<p>Please don't type card numbers, bank account numbers or passwords into Due. It never needs them.</p>
+<h2>9. Using Due fairly</h2>
+<p>You may use Due for your own personal use. Please don't copy, change, sell or try to take apart Due's code, or use Due in a way that breaks the law or harms Due or other people. Due and its design belong to Grid and Compass Ltd.</p>
+<h2>10. Price</h2>
+<p>Due is free. If we ever decide to charge for Due or for new features, we will tell you clearly in the app before any charge, and you can choose whether to pay. Nothing you use for free now will start costing money without your agreement.</p>
+<h2>11. Changes, updates and ending</h2>
+<ul>
+<li>We update Due from time to time to fix faults, keep it working with Android and improve it. Some updates may be needed to keep reminders working properly.</li>
+<li>We may change these terms, for example when Due changes or the law does. The date at the top shows the latest version. If a change is significant, we will tell you in the app before it takes effect. If you don't agree with a change, you can stop using Due.</li>
+<li>You can stop using Due at any time by deleting it.</li>
+<li>We may stop offering Due. If we do, we'll try to tell you in the app with reasonable notice, so you have time to export your information and set up other reminders.</li>
+</ul>
+<h2>12. Our responsibility to you</h2>
+<ul>
+<li><strong>What we are responsible for.</strong> If we fail to follow these terms, or fail to use reasonable care and skill, we are responsible for loss or damage you suffer that is a foreseeable result of that. Loss is foreseeable if it was obvious it would happen, or if you and we both knew it might when you started using Due.</li>
+<li><strong>Damage to your phone.</strong> If Due damages your phone or other digital content because we didn't use reasonable care and skill, we will either repair the damage or pay you fair compensation.</li>
+<li><strong>What we are not responsible for.</strong> We are not responsible for loss caused by things outside our reasonable control, including the phone and Android settings described in section 4, details you entered that were wrong, or a company changing its prices, dates or terms. Due is for personal use, so we are not responsible for any business losses.</li>
+<li><strong>What we never exclude.</strong> Nothing in these terms limits our responsibility for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit. Your legal rights as a consumer are not affected.</li>
+</ul>
+<h2>13. Problems and complaints</h2>
+<p>If something goes wrong, please contact us at <a href="mailto:support@gridandcompass.com">support@gridandcompass.com</a> and tell us what happened. We'll reply as soon as we can and do our best to put it right.</p>
+<h2>14. The law</h2>
+<p>These terms are governed by the law of England and Wales. You can bring a claim in the courts of England and Wales. If you live in Scotland or Northern Ireland, you can also bring a claim in your own country's courts.</p>
+<p>If a court decides part of these terms can't be enforced, the rest still applies.</p>
+    </div>
+    <a class="back" href="/">Back to Grid and Compass</a>
+  </main>
+  <footer>
+    <p>Grid and Compass Ltd is a company registered in England and Wales, company number 17376527. Registered office: Suite Ra01, 195-197 Wood Street, London, E17 3NU, United Kingdom.</p>
+    <p><a href="/due/privacy/">Due privacy policy</a></p>
+    <p>© 2026 Grid and Compass Ltd</p>
+  </footer>
+</div>
+</body>
+</html>

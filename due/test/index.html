@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help test Due · Grid and Compass</title>
-<meta name="description" content="Join the closed test of Due, the app that reminds you before money leaves your account.">
+<title>Help test Due | Grid and Compass</title>
+<meta name="description" content="Try Due on your own phone before it launches, and tell us what works and what doesn't. Android is open now. iPhone should start in January.">
+<link rel="canonical" href="https://gridandcompass.com/due/test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grid and Compass">
+<meta property="og:title" content="Help test Due">
+<meta property="og:description" content="Try Due on your own phone before it launches, and tell us what works and what doesn't. Android is open now. iPhone should start in January.">
+<meta property="og:url" content="https://gridandcompass.com/due/test/">
+<meta property="og:image" content="https://gridandcompass.com/media/due-test-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F2E9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D3A'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F6F2E9' stroke-width='4'/%3E%3Cpath d='M32 19v26M19 32h26' stroke='%23F6F2E9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -28,6 +38,8 @@
   --frosted: rgba(255, 255, 255, 0.6);
   --frosted-line: rgba(255, 255, 255, 0.5);
   --frosted-top: rgba(255, 255, 255, 0.95);
+  --raised: rgba(255, 255, 255, 0.82);
+  --band: #1E4D3A;
   --shadow-frosted: 0 12px 32px rgba(31, 42, 36, 0.07);
   --shadow-raised: 0 8px 24px rgba(31, 42, 36, 0.12);
   --serif: "Source Serif 4", Georgia, serif;
@@ -47,29 +59,24 @@ a { color: var(--forest); text-underline-offset: 0.18em; text-decoration-thickne
 a:hover { color: var(--forest-pressed); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 6px; }
 
-.page { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-
-/* Wordmark */
-.mark { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--ink); width: fit-content; }
-.mark svg { width: 1.75rem; height: 1.75rem; flex: none; }
-.mark span { font: 600 1.125rem/1 var(--serif); letter-spacing: 0.005em; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
 /* Opening */
-.intro { padding: 4.5rem 0 3rem; }
-.intro h1 {
-  font: 600 clamp(2.125rem, 6vw, 3rem)/1.12 var(--serif);
-  letter-spacing: -0.012em;
-  margin: 0 0 1.25rem;
-  max-width: 18ch;
-}
-.intro p { margin: 0; color: var(--ink-muted); max-width: 34rem; font-size: 1.125rem; }
+.hero { padding: 1.25rem 0 1.5rem; }
+.mark { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: inherit; width: fit-content; }
+.mark:hover { color: inherit; }
+.mark svg { width: 1.75rem; height: 1.75rem; flex: none; }
+.mark span { font: 600 1.125rem/1 var(--serif); letter-spacing: 0.005em; }
+.try :focus-visible { outline-color: var(--amber); }
+h1 { font: 600 clamp(2.5rem, 6vw, 4.25rem)/1.05 var(--serif); letter-spacing: -0.02em; margin: 0 0 1.25rem; text-wrap: balance; }
 
 /* Sections */
-section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
-.head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-h2 { font: 600 1.75rem/1.2 var(--serif); margin: 0; letter-spacing: -0.006em; }
+section { padding: 5rem 0; }
+section:not(.try) + section:not(.try) { padding-top: 1.5rem; }
+h2 { font: 600 clamp(1.875rem, 4vw, 2.75rem)/1.12 var(--serif); margin: 0 0 1rem; letter-spacing: -0.014em; text-wrap: balance; }
 section p { margin: 0 0 1rem; max-width: 36rem; }
-.muted { color: var(--ink-muted); }
+.lead2 { font-size: 1.125rem; color: var(--ink-muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 
 .chip {
   display: inline-flex; align-items: center;
@@ -82,7 +89,7 @@ section p { margin: 0 0 1rem; max-width: 36rem; }
 .chip.soon { background: var(--amber); }
 
 /* The one bold thing: Due's reminders, as the app draws them */
-.stack { position: relative; margin: 2rem 0 1.75rem; display: grid; gap: 0.75rem; }
+.stack { position: relative; margin: 0; display: grid; gap: 0.75rem; }
 .reminder {
   display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: 0.875rem;
   padding: 1rem 1.125rem;
@@ -92,7 +99,7 @@ section p { margin: 0 0 1rem; max-width: 36rem; }
   border-radius: 16px;
   box-shadow: var(--shadow-frosted);
 }
-.reminder:first-child { box-shadow: var(--shadow-raised); background: rgba(255, 255, 255, 0.82); }
+.reminder:first-child { box-shadow: var(--shadow-raised); background: var(--raised); }
 .badge {
   width: 2.5rem; height: 2.5rem; border-radius: 12px;
   display: grid; place-items: center;
@@ -110,9 +117,9 @@ section p { margin: 0 0 1rem; max-width: 36rem; }
   @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 
-.facts { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.5rem; max-width: 36rem; }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; font-size: 1.125rem; }
 .facts li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.625rem; align-items: start; }
-.facts svg { width: 1.125rem; height: 1.125rem; margin-top: 0.28rem; color: var(--forest); }
+.facts svg { width: 1.125rem; height: 1.125rem; margin-top: 0.36rem; color: var(--forest); }
 
 /* Buttons, Due's sizes */
 .button {
@@ -124,79 +131,191 @@ section p { margin: 0 0 1rem; max-width: 36rem; }
   box-shadow: 0 4px 16px rgba(31, 42, 36, 0.08);
 }
 .button:hover { background: var(--forest-pressed); color: var(--cream); }
+.button.light { background: #F6F2E9; color: #1E4D3A; box-shadow: none; }
+.button.light:hover { background: #fff; color: #163A2B; }
+.button.line { background: transparent; color: var(--forest); box-shadow: inset 0 0 0 1.5px var(--forest); }
+.button.line:hover { background: var(--forest-tint); color: var(--forest-pressed); }
+
+.try { background: var(--band); color: #F6F2E9; text-align: center; }
+.try p { margin: 0 auto 1.75rem; font-size: 1.125rem; color: #D3E2D9; }
 
 .contact { display: grid; gap: 0.25rem; }
 .contact a { font-weight: 600; }
 
-footer { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 0.75rem; color: var(--ink-faint); font-size: 0.875rem; line-height: 1.6; }
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--ink-faint); font-size: 0.875rem; line-height: 1.6; }
 footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 
+@media (max-width: 60rem) { .two { grid-template-columns: 1fr; gap: 2.25rem; } }
+@media (max-width: 40rem) {
+  .wrap { padding: 0 1.125rem; }
+  .hero { padding: 0.75rem 0 0.5rem; }
+    section { padding: 3.5rem 0; }
+}
 @media (max-width: 30rem) {
-  .page { padding: 1.5rem 1.125rem 2.5rem; }
-  .intro { padding: 3rem 0 2.25rem; }
   .reminder { grid-template-columns: 2.25rem 1fr; padding: 0.875rem 1rem; }
   .badge { width: 2.25rem; height: 2.25rem; }
   .reminder .chip { grid-column: 2; justify-self: start; margin-top: -0.25rem; }
 }
 
-.doc { padding: 3rem 0 1rem; }
-.doc h1 { font: 600 clamp(2rem, 5vw, 2.5rem)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 0.5rem; }
-.doc .updated { color: var(--ink-muted); margin: 0 0 2.25rem; }
-.prose h2 { font: 600 1.375rem/1.25 var(--serif); margin: 2.5rem 0 0.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.prose h3 { font: 600 1.0625rem/1.35 var(--sans); margin: 1.75rem 0 0.5rem; }
-.prose p, .prose ul { max-width: 38rem; margin: 0 0 1rem; }
-.prose ul { padding-left: 1.25rem; }
-.prose li { margin: 0 0 0.5rem; }
-.prose strong { font-weight: 600; }
-.back { display: inline-block; margin-top: 2.5rem; font-weight: 600; }
+/* This page */
+.open { padding: 4rem 0 1rem; }
+.open .lead { margin: 0; max-width: 33rem; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 0; }
+.phones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.phones li, .steps li { padding: 1.5rem; border-radius: 20px; background: var(--frosted); border: 1px solid var(--frosted-line); border-top-color: var(--frosted-top); box-shadow: var(--shadow-frosted); }
+.phones .top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.phones h2, .steps h3 { font: 600 1.375rem/1.2 var(--serif); letter-spacing: 0; margin: 0; }
+.phones p, .steps p { margin: 0; max-width: none; color: var(--ink-muted); }
+.chip.open-now { background: #20724D; color: #fff; }
+.steps { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.steps .n { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1.5rem; border-radius: 50%; background: var(--forest); color: var(--cream); font: 600 1.125rem/1 var(--sans); }
+.steps h3 { margin-bottom: 0.5rem; }
+.steps p { font-size: 0.9375rem; line-height: 1.5; overflow-wrap: anywhere; }
+.top-aligned { align-items: start; }
+.nb { white-space: nowrap; }
+footer { border-top: 0; }
+.facts b { font-weight: 600; }
+.try .ask { margin: 1.5rem auto 0; font-size: 1rem; }
+.try .ask a { color: #F6F2E9; }
+@media (max-width: 60rem) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) {
+  .open { padding: 2rem 0 0.5rem; }
+  .phones, .steps { grid-template-columns: 1fr; gap: 0.75rem; }
+  .actions .button { width: 100%; }
+  .phones li { padding: 1.125rem 1.25rem; }
+  .steps li { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; padding: 1.125rem 1.25rem; }
+  .steps .n { grid-row: 1 / 3; margin: 0; }
+}
 </style>
 <link rel="stylesheet" href="/theme.css">
 <script src="/theme.js"></script>
 </head>
 <body>
-<div class="page">
-  <div class="bar">
-  <a class="mark" href="/" aria-label="Grid and Compass, home">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1E4D3A"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#F6F2E9" stroke-width="1.8"/><path d="M14 8.5v11M8.5 14h11" stroke="#F6F2E9" stroke-width="1.8" stroke-linecap="round"/></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="mark" href="/" aria-label="Grid and Compass, home">
+    <svg viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="8" fill="#1E4D3A"/>
+      <circle cx="14" cy="14" r="6.5" fill="none" stroke="#F6F2E9" stroke-width="1.8"/>
+      <path d="M14 8.5v11M8.5 14h11" stroke="#F6F2E9" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
     <span>Grid and Compass</span>
-  </a>
+      </a>
     <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
       <span class="track"><span class="knob">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg>
       </span></span>
     </button>
-  </div>
-  <main class="doc">
-    <h1>Help test Due</h1>
-    <p class="updated">Closed test, until Due launches</p>
-    <div class="prose">
-<p>Due is a UK app that reminds you before money leaves your account: buy now pay later instalments, subscriptions, free trials and bills. Before it launches, we are asking about 30 people to use it on their own phones and tell us what works and what doesn't.</p>
-<p><a class="button" href="https://tally.so/r/4a8XOr">Sign up to test Due</a></p>
-<h2>Who can join</h2>
-<ul>
-<li>You are 18 or over.</li>
-<li>You have an Android phone or an iPhone. Android testing is open now. iPhone testing should start in January, so sign up now and we will e-mail you when it does.</li>
-<li>Ideally, you have a payment, subscription, free trial or bill coming up in the next few weeks.</li>
-</ul>
-<h2>What happens</h2>
-<ul>
-<li>You fill in a short sign-up form, which takes about a minute.</li>
-<li>If there is a place for you, we e-mail you from support@gridandcompass.com with an invite and how to install Due. On iPhone, that will be once iPhone testing opens. Places are limited, and we will tell you either way.</li>
-<li>You use Due as you normally would until it launches. We plan to launch on Android on 1 February 2027, with iPhone to follow. You can send feedback straight from the app, at any time.</li>
-<li>We send a few short check-in questions during the test. If you like, we can also have a short call, about 15 minutes. It is never recorded.</li>
-<li>You can leave the test at any time.</li>
-</ul>
-<h2>Your information</h2>
-<p>The sign-up form asks for your name, whether you use Android or iPhone, the e-mail address we should invite, your phone's model, the kinds of payments you have coming up (no amounts or company names), and whether you would like a call.</p>
-<p>What you add to Due stays on your phone, and we cannot see it. Everything from the test is deleted by 31 March 2027. The full details are in our <a href="/due/privacy/">privacy policy</a>.</p>
-<p>Questions: <a href="mailto:support@gridandcompass.com">support@gridandcompass.com</a></p>
     </div>
-    <a class="back" href="/">Back to Grid and Compass</a>
-  </main>
+    <div class="open two">
+      <div>
+        <h1>Help test Due.</h1>
+        <p class="lead">Due reminds you before a free trial ends, a subscription renews, or a bill or buy now, pay later instalment is taken. Before it launches, we're asking about 30 people to use it on their own phones and tell us what works and what doesn't.</p>
+        <div class="actions">
+          <a class="button" href="https://tally.so/r/4a8XOr">Sign up to test Due</a>
+          <a class="button line" href="/">See what Due does</a>
+        </div>
+      </div>
+      <div class="stack" role="img" aria-label="Three example reminders from Due: a free trial to cancel by tomorrow, a pay-in-three instalment in three days, and a gym that needs four working days' notice.">
+        <div class="reminder">
+          <div class="badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6.5V10l2.5 1.5"/></svg></div>
+          <div><div class="title">£7.99 · Free trial</div><div class="text">Cancel by tomorrow if you don't want it.</div></div>
+          <span class="chip soon">Due soon</span>
+        </div>
+        <div class="reminder">
+          <div class="badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3 8.5h14"/></svg></div>
+          <div><div class="title">£23.33 · Pay in 3, 2 of 3</div><div class="text">In 3 days. Check your balance.</div></div>
+          <span class="chip soon">Due soon</span>
+        </div>
+        <div class="reminder">
+          <div class="badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5v7M16 6.5v7M2.5 8.5v3M17.5 8.5v3M4 10h12"/></svg></div>
+          <div><div class="title">£34.00 · Gym membership</div><div class="text">Cancelling needs 4 working days' notice.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-label="Which phones">
+    <div class="wrap">
+      <ul class="phones">
+        <li><div class="top"><h2>Android</h2><span class="chip open-now">Open now</span></div><p>Sign up and you can start as soon as you're invited.</p></li>
+        <li><div class="top"><h2>iPhone</h2><span class="chip soon">Sign up now</span></div><p>Testing should start in January. We'll <span class="nb">e-mail</span> you when it does.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3>Sign up</h3><p>Fill in a short form. It takes about a minute.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Get your invite</h3><p>Places are limited. If there's one for you, we <span class="nb">e-mail</span> you how to install Due. We'll tell you either way.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Use Due</h3><p>Use it as you normally would until it launches. We plan to launch on Android on 1 February 2027, with iPhone to follow.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Tell us</h3><p>Send feedback straight from the app, at any time. We'll also send a few short check-in questions.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-label="Who can join, and what to expect">
+    <div class="wrap two top-aligned">
+      <div>
+        <h2>Who can join</h2>
+        <ul class="facts">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>You're 18 or over.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>You have an Android phone or an iPhone.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Ideally, you have a payment, subscription, free trial or bill coming up in the next few weeks.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>What to expect</h2>
+        <ul class="facts">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Pick one service you use, and it goes to the front of the queue to be added to Due. We'll ask you by <span class="nb">e-mail</span>.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>If you like, a short call of about 15 minutes. It's never recorded.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>You can leave the test at any time.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="info">
+    <div class="wrap two top-aligned">
+      <div>
+        <h2 id="info">Your information</h2>
+        <p class="lead2">What you add to Due stays on your phone, and we can't see it. Everything from the test is deleted by 31 March 2027.</p>
+        <p>The full details are in our <a href="/due/privacy/">privacy policy</a>.</p>
+      </div>
+      <div>
+        <p class="lead2">The form is hosted by Tally. It asks for:</p>
+        <ul class="facts">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>your name, and that you're 18 or over</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>whether you use Android or iPhone, and your phone's model</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>the <span class="nb">e-mail</span> address to invite: the one you use for Google Play on Android, or your Apple Account on iPhone</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>the kinds of payments you have coming up, with no amounts or company names</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>whether you'd like a call</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="join">
+    <div class="wrap">
+      <h2 id="join">Be one of the first to use Due.</h2>
+      <p>Sign up in about a minute. We'll <span class="nb">e-mail</span> you from support@gridandcompass.com.</p>
+      <a class="button light" href="https://tally.so/r/4a8XOr">Sign up to test Due</a>
+      <p class="ask">Questions? <a href="mailto:support@gridandcompass.com">support@gridandcompass.com</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
   <footer>
     <p>Grid and Compass Ltd is a company registered in England and Wales, company number 17376527. Registered office: Suite Ra01, 195-197 Wood Street, London, E17 3NU, United Kingdom.</p>
-    <p><a href="/due/privacy/">Due privacy policy</a> · <a href="/due/terms/">Due Terms of Use</a></p>
+    <p>This site doesn't use cookies or tracking. If you switch to dark mode, that choice is saved only in your browser. <a href="/due/privacy/">Due privacy policy</a> · <a href="/due/terms/">Due Terms of Use</a></p>
     <p>© 2026 Grid and Compass Ltd</p>
   </footer>
 </div>

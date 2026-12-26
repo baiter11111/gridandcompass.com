@@ -150,13 +150,23 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 .prose strong { font-weight: 600; }
 .back { display: inline-block; margin-top: 2.5rem; font-weight: 600; }
 </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 <div class="page">
+  <div class="bar">
   <a class="mark" href="/" aria-label="Grid and Compass, home">
     <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1E4D3A"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#F6F2E9" stroke-width="1.8"/><path d="M14 8.5v11M8.5 14h11" stroke="#F6F2E9" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Grid and Compass</span>
   </a>
+    <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="track"><span class="knob">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg>
+      </span></span>
+    </button>
+  </div>
   <main class="doc">
     <h1>Due privacy policy</h1>
     <p class="updated">Last updated: 24 December 2026</p>

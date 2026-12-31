@@ -1,0 +1,15 @@
+# Fails while the test page still has [Play link] in it instead of the real Google Play address.
+name: Play link
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  play-link:
+    name: Real Google Play link is in
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh .github/check-play-link.sh

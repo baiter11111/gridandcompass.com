@@ -147,6 +147,7 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 .prose p, .prose ul { max-width: 38rem; margin: 0 0 1rem; }
 .prose ul { padding-left: 1.25rem; }
 .prose li { margin: 0 0 0.5rem; }
+.prose li p { margin: 0 0 0.5rem; }
 .prose strong { font-weight: 600; }
 .back { display: inline-block; margin-top: 2.5rem; font-weight: 600; }
 </style>
@@ -169,7 +170,7 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
   </div>
   <main class="doc">
     <h1>Due privacy policy</h1>
-    <p class="updated">Last updated: 26 December 2026</p>
+    <p class="updated">Last updated: 31 December 2026</p>
     <div class="prose">
 <p>Due is an app that reminds you before money leaves your account. It is provided by Grid and Compass Ltd ("Grid and Compass", "we", "us"). We are the controller of the personal information described in this policy, which means we are responsible for it under UK data protection law.</p>
 <h2>The short version</h2>
@@ -197,8 +198,8 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <li>your reminder settings and your payday;</li>
 <li>what you marked as paid, cancelled or skipped.</li>
 </ul>
-<p>To show a service's own app icon next to it, Due asks Android whether that service's app is installed on your phone and, if it is, reads its icon. Due never opens that app. Neither the answer nor the icon leaves your phone.</p>
-<p>Due also keeps, on your phone, a record of the reminders it has set and whether each one was shown. To tell you when a reminder might not reach you, it reads a few of your phone's settings: whether notifications are allowed, whether Due's "Reminders" notifications are set to Silent, whether alarms and reminders are allowed, whether Android is restricting Due in the background, whether Android's "Pause app activity if unused" is on for Due, whether Due was force-stopped before it last started, when Due was installed and last updated, and when the phone last started. Due does not send these readings anywhere. A crash report separately includes when your phone was last restarted and which permissions Due has, as described under "Crash and error reports" below.</p>
+<p>To show the app icon of a service or a buy now, pay later provider next to it, Due asks Android whether that company's app is installed on your phone and, if it is, reads its icon. Checking does not open the app. Neither the answer nor the icon leaves your phone.</p>
+<p>Due also keeps, on your phone, a record of the reminders it has set and whether each one was shown. To tell you when a reminder might not reach you, it reads a few of your phone's settings: whether notifications are allowed, whether Due's "Reminders" notifications are set to Silent, whether alarms and reminders are allowed, whether Android is restricting Due in the background, whether Android's "Pause app activity if unused" is on for Due, whether Due was force-stopped before it last started, when Due was installed and last updated, when the phone last started, and how much free space is left on your phone. Due does not send these readings anywhere. A crash report separately includes when your phone was last restarted and which permissions Due has, as described under "Crash and error reports" below.</p>
 <p>All of this is stored inside the Due app on your phone. Due does not send it to us or to anyone else, and we cannot see, read or recover it. The one copy that can exist elsewhere is Android's own backup, described below, which you control.</p>
 <h3>Reminders</h3>
 <p>Due's reminders are set with your phone's own alarm and notification system. Due does not use a push-messaging service, so no reminder passes through our servers or anyone else's.</p>
@@ -209,7 +210,9 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <li><strong>Your IP address, briefly.</strong> Like anything sent over the internet, a crash report travels using your phone's IP address. Our crash-reporting provider's servers see that address in order to receive the report. We have set them not to store it, and we remove the approximate location (such as a city) that can be worked out from it.</li>
 <li><strong>Usage statistics, only if you say yes.</strong> Due then sends simple events: Due opened, item added (and what kind: payment plan, subscription, free trial or bill), reminder set, reminder opened, reminder missed, reminder shown late, a button tapped to cancel, to pay early or to open a service's sign-in page (which kind of button, never which company), and a payment marked as paid, skipped or cancelled. An event can carry a plain fact that Due works out on your phone, such as "second item, added in the first week". Each event also carries the time it happened, Due's version and build number, your phone's Android version, the version of the statistics tool, whether this is a test (debug) build of Due, and a fixed language setting, "en-US", which is the same for everyone and is not your phone's language. The events never include names, amounts or anything else you typed. Each event carries a random number that Due makes when it starts, and replaces after an hour without use, so that events from one visit can be counted together. It is never stored on your phone and cannot be linked to you. Our statistics provider's servers see your phone's IP address when an event arrives. They use it to work out your country, and sometimes your region (such as England), which is kept with the event, and, for that day only, to count visits. They do not store the address itself, and separate visits on different days cannot be joined together.</li>
 <li><strong>If you contact us.</strong> Your e-mail address, your name if you give it, and whatever you choose to tell us.</li>
-<li><strong>If you help us test Due.</strong> If you join our closed test: your name, the e-mail address you give us for your invite (on Android, the one you use for Google Play; on iPhone, the one you use for your Apple Account), your answers on the sign-up form (that you are 18 or over, whether you use Android or iPhone, your phone's model, the kinds of payments you have coming up, and whether you would like a short call), your answers to check-in questions, feedback you send us, including any screenshots you choose to attach, and our notes of that feedback. If you agree to a call, we ask before taking notes and never record it.</li>
+<li><p><strong>If you help us test Due.</strong> You can install the test version from Google Play without signing up with us. You then don't give us your name or e-mail address, and we don't know who you are unless you contact us. If you leave private feedback about the test version on Google Play, we see your star rating, what you write and the details Google shows with it, which can include the name on your Google account, your phone's model and language, its Android version and Due's version.</p>
+<p>If you sign up with our form, we receive your e-mail address (on iPhone, the one you use for your Apple Account), whether you use Android or iPhone, and that you are 18 or over. We may then ask for your name, your phone's model, the kinds of payments you have coming up, whether you would like a short call, and your answers to check-in questions. You choose which of these to answer.</p>
+<p>Either way, we receive any feedback you send us, including screenshots you choose to attach, and we keep notes of it. If you agree to a call, we ask before taking notes and never record it.</p></li>
 <li><strong>Feedback you send from Due.</strong> If you use "Send feedback", the e-mail includes your phone's model, its Android version and Due's version number. You see all of it before sending and can change any of it, and it is sent from your own e-mail app. So that you can shake your phone to send feedback, the test version reads your phone's motion sensor while Due is open on screen. Those readings stay on your phone. You can turn shake to send feedback off, and hide the feedback button, in Settings.</li>
 </ul>
 <p>Due does not ask for access to your location, contacts, camera, microphone, photos or files. It asks for permission to send notifications and to set alarms and reminders; neither gives us any information about you. Due uses the internet only to send crash reports and, if you have said yes, usage statistics.</p>
@@ -219,9 +222,9 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <li>to find and fix crashes and errors, so that your reminders arrive reliably;</li>
 <li>to understand, in total, how Due is used, so that we can improve it (only if you have said yes to usage statistics);</li>
 <li>to reply when you contact us, and to deal with requests and complaints about your information;</li>
-<li>to run our closed test and learn from the people who agree to help us.</li>
+<li>to test Due before it launches, and learn from the people who help us.</li>
 </ul>
-<p>We do not receive personal information about you from any other source. You do not have to give us any personal information to use Due. We do not make decisions about you by automated means, and we do not build a profile of you.</p>
+<p>We do not receive personal information about you from any other source, apart from private feedback about a test version that you leave for us on Google Play. You do not have to give us any personal information to use Due. We do not make decisions about you by automated means, and we do not build a profile of you.</p>
 <h2>Who we share it with</h2>
 <p>We do not sell your information and we do not share it for advertising. We share it only with the companies that provide services to us. They may use it only on our instructions:</p>
 <ul>
@@ -229,10 +232,10 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <li><strong>Aptabase</strong> (Technov Solutions SRL, Romania) receives usage statistics, if you have said yes to them.</li>
 <li><strong>Google</strong> (Gmail, Google LLC, United States) stores e-mails you send us. They reach us through <strong>Namecheap</strong>'s e-mail forwarding (Namecheap, Inc., United States).</li>
 <li><strong>Brevo</strong> (Sendinblue SAS, France) sends our e-mail replies.</li>
-<li><strong>Tally</strong> (Tally BV, Belgium) hosts our closed-test sign-up and check-in forms.</li>
+<li><strong>Tally</strong> (Tally BV, Belgium) hosts our test sign-up and check-in forms.</li>
 </ul>
 <p>We may also disclose information where the law requires us to.</p>
-<p>You download Due from Google Play. Google collects its own information about installs and, if you have agreed in your phone's settings, its own diagnostic data. Google is responsible for that information under its own privacy policy; we see only totals, not individuals.</p>
+<p>You download Due from Google Play. Google collects its own information about installs and, if you have agreed in your phone's settings, its own diagnostic data. Google is responsible for that information under its own privacy policy; we see only totals, not individuals. While you use a test version, Google may also show us how it runs, such as the model of a phone it crashed on. That does not come with your name or e-mail address.</p>
 <h2>Android's backup</h2>
 <p>Android can back up the data of the apps on your phone to your own Google account. If that backup is switched on for your phone, it includes what you added to Due, so your items come back when you install Due again, on a new phone or on the same one. Your choices about crash reports and usage statistics are part of that copy, so they come back as you left them and Due does not ask again. You can change them in Settings at any time.</p>
 <ul>
@@ -247,11 +250,11 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <h2>Sending information outside the UK</h2>
 <p>Sentry stores crash reports in Germany. UK law recognises EU countries as giving adequate protection. Sentry staff in the United States may access reports to provide the service, under the safeguards described in our contract with Sentry.</p>
 <p>Aptabase stores usage statistics in Germany. UK law recognises EU countries as giving adequate protection.</p>
-<p>Brevo is based in France, and Tally in Belgium, where it stores closed-test form answers in the EU. UK law also recognises these countries as giving adequate protection.</p>
+<p>Brevo is based in France, and Tally in Belgium, where it stores test form answers in the EU. UK law also recognises these countries as giving adequate protection.</p>
 <p>E-mails you send us are kept by Google in the United States. Google LLC is certified under the UK Extension to the EU-US Data Privacy Framework (the UK-US "data bridge"), which UK law recognises as giving adequate protection. They pass through Namecheap's e-mail forwarding in the United States on the way.</p>
 <h2>Our lawful bases</h2>
 <p>Under the UK General Data Protection Regulation (UK GDPR), the lawful bases we rely on are:</p>
-<p><strong>(f) We have a legitimate interest.</strong> We rely on this for crash and error reports (our interest is keeping Due reliable and fixing faults; you can object at any time by switching crash reports off in Settings), for replying to people who contact us, and for running our closed test. We have checked that these uses are limited, expected and do not override your interests.</p>
+<p><strong>(f) We have a legitimate interest.</strong> We rely on this for crash and error reports (our interest is keeping Due reliable and fixing faults; you can object at any time by switching crash reports off in Settings), for replying to people who contact us, and for testing Due before it launches. We have checked that these uses are limited, expected and do not override your interests.</p>
 <p><strong>(a) Your consent.</strong> We rely on your consent for usage statistics. You can remove your consent at any time by switching usage statistics off in Settings, or by contacting us at the e-mail address above.</p>
 <p><strong>(c) We have a legal obligation.</strong> We rely on this when we deal with, and keep a record of, data protection requests and complaints.</p>
 <h2>Information stored on your phone by Due's tools</h2>
@@ -262,10 +265,10 @@ footer p { margin: 0 0 0.75rem; max-width: 38rem; }
 <p><strong>On your phone.</strong> What you add to Due is kept in the app's private storage, which other apps cannot read, and is protected by your phone's screen lock. You can remove it at any time with Settings, Delete all data, or by uninstalling Due. Deleting it also removes any reminders Due has set. If Android's backup is on, the copy in your Google account is replaced the next time Android backs up.</p>
 <p><strong>Crash and error reports</strong> are sent over an encrypted connection and securely stored by Sentry in Germany. Only the people who maintain Due can sign in to see them. We keep them for 30 days. Sentry then deletes them automatically.</p>
 <p><strong>Usage statistics</strong> are sent over an encrypted connection and stored by Aptabase in Germany for up to 5 years. Because they carry nothing that lasts beyond one visit, neither we nor Aptabase can tell which ones came from your phone, so one person's statistics cannot be picked out or deleted. Switching them off stops any more being sent.</p>
-<p><strong>E-mails.</strong> We keep messages you send us for 12 months after our last reply (messages about the closed test are deleted with the rest of its information, below), and records of data protection requests and complaints for 2 years. We then delete them from our mailbox.</p>
-<p><strong>Closed test.</strong> The closed test ends when Due launches. We plan to launch on Android on 1 February 2027, with iPhone to follow. We keep everything from it (contact details, form answers, feedback e-mails, screenshots and notes) for a few weeks after it ends, so we can follow up late feedback, and delete it all by 31 March 2027.</p>
+<p><strong>E-mails.</strong> We keep messages you send us for 12 months after our last reply (messages about a test version of Due are deleted with the rest of the test's information, below), and records of data protection requests and complaints for 2 years. We then delete them from our mailbox.</p>
+<p><strong>Testing.</strong> The test ends when Due launches. We plan to launch on Android on 1 February 2027, with iPhone to follow. We keep what you send us during it (contact details, form answers, feedback e-mails, screenshots and notes) for a few weeks after it ends, so we can follow up late feedback, and delete it all by 31 March 2027. Private feedback you leave on Google Play is kept by Google, under its own privacy policy.</p>
 <h2>Links to other apps and websites</h2>
-<p>Due can open another company's app or website for you, for example to make a payment or cancel a subscription. The link opens in your own browser or in Google Play. Due sends nothing about you when it opens the link. Once you are there, that company's own privacy policy applies. We are not connected to the companies whose services you track in Due, and the cancellation steps Due shows are taken from those companies' own public pages.</p>
+<p>Due can open another company's app or website for you, for example to make a payment or cancel a subscription. The link opens in your own browser, in Google Play or, if you have it, in that company's own app. Due sends nothing about you when it opens the link. Once you are there, that company's own privacy policy applies. We are not connected to the companies whose services you track in Due, and the cancellation steps Due shows are taken from those companies' own public pages.</p>
 <h2>Children</h2>
 <p>Due is intended for adults aged 18 and over. We do not knowingly collect personal information from children.</p>
 <h2>Your data protection rights</h2>
